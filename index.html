@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suporte TI Toolkit — Checklist de Diagnóstico</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: #0d1117; color: #e6edf3; min-height: 100vh; padding: 24px 16px; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; margin-bottom: 4px; }
+  .sub { color: #8b949e; margin-bottom: 24px; }
+  .bar { height: 10px; background: #21262d; border-radius: 6px; overflow: hidden; margin-bottom: 8px; }
+  .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #238636, #3fb950); transition: width .3s; }
+  .pct { color: #8b949e; font-size: .9rem; margin-bottom: 20px; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+  .card h2 { font-size: 1.05rem; margin-bottom: 10px; color: #58a6ff; }
+  label { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; cursor: pointer; }
+  input[type=checkbox] { width: 18px; height: 18px; margin-top: 2px; accent-color: #238636; }
+  label.done span { text-decoration: line-through; color: #8b949e; }
+  code { background: #21262d; padding: 2px 6px; border-radius: 6px; font-size: .9em; }
+  button { background: #238636; color: #fff; border: 0; border-radius: 8px; padding: 12px 20px; font-size: 1rem; cursor: pointer; width: 100%; }
+  button:hover { background: #2ea043; }
+  footer { text-align: center; color: #8b949e; margin-top: 28px; font-size: .9rem; }
+  footer a { color: #58a6ff; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🛠️ Suporte TI Toolkit</h1>
+  <p class="sub">Checklist interativo de diagnóstico N1/N2 — marque conforme avança no chamado.</p>
+
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <p class="pct" id="pct">0% concluído</p>
+
+  <div class="card"><h2>1. Abertura</h2>
+    <label><input type="checkbox"><span>Identifiquei usuário, setor e equipamento (hostname/patrimônio)</span></label>
+    <label><input type="checkbox"><span>Entendi o problema: o que o usuário tentou fazer?</span></label>
+    <label><input type="checkbox"><span>Perguntei: funcionava antes? Mudou algo? Afeta mais alguém?</span></label>
+    <label><input type="checkbox"><span>Classifiquei urgência e impacto</span></label>
+  </div>
+
+  <div class="card"><h2>2. Diagnóstico</h2>
+    <label><input type="checkbox"><span>Rodei <code>Get-PCHealth.ps1</code> e anexei ao chamado</span></label>
+    <label><input type="checkbox"><span>Reproduzi o erro (print ou mensagem exata)</span></label>
+    <label><input type="checkbox"><span>Verifiquei o básico: rede, reinício, disco, atualizações</span></label>
+    <label><input type="checkbox"><span>Consultei a base de conhecimento</span></label>
+  </div>
+
+  <div class="card"><h2>3. Solução</h2>
+    <label><input type="checkbox"><span>Apliquei a correção menos invasiva primeiro</span></label>
+    <label><input type="checkbox"><span>Usuário confirmou que voltou a funcionar</span></label>
+    <label><input type="checkbox"><span>Se escalei: enviei sintomas, testes e resultados ao N2</span></label>
+  </div>
+
+  <div class="card"><h2>4. Fechamento</h2>
+    <label><input type="checkbox"><span>Registrei causa raiz e solução no chamado</span></label>
+    <label><input type="checkbox"><span>Orientei o usuário para evitar recorrência</span></label>
+    <label><input type="checkbox"><span>Encerrei dentro do SLA</span></label>
+  </div>
+
+  <button onclick="document.querySelectorAll('input').forEach(c=>{c.checked=false;c.closest('label').classList.remove('done')});update()">🔄 Novo atendimento</button>
+
+  <footer>Feito por <strong>Fabio Teodoro</strong> · Suporte Técnico N1/N2<br>
+  <a href="https://github.com/fabiolopesteodoro">GitHub</a> · <a href="https://www.linkedin.com/in/fabio-teodoro-ti">LinkedIn</a></footer>
+</div>
+<script>
+  const boxes = document.querySelectorAll('input[type=checkbox]');
+  function update() {
+    const done = [...boxes].filter(b => b.checked).length;
+    const pct = Math.round(done / boxes.length * 100);
+    document.getElementById('fill').style.width = pct + '%';
+    document.getElementById('pct').textContent = pct + '% concluído (' + done + ' de ' + boxes.length + ')';
+  }
+  boxes.forEach(b => b.addEventListener('change', () => { b.closest('label').classList.toggle('done', b.checked); update(); }));
+</script>
+</body>
+</html>
